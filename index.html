@@ -1,0 +1,430 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1117;--bg2:#161c26;--bg3:#1e2736;--gold:#f0c040;--gold2:#d4a017;--text:#f5e6b0;--muted:#8a7a50;--border:#2e3a4a;--bgold:#3a2e0a;--up:#4caf82;--dn:#e05050;--up-bg:#0d2a1a;--dn-bg:#2a0d0d;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.logo-bar{display:flex;align-items:center;gap:10px;margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--bgold)}
+.logo-text{font-size:22px;font-weight:700;letter-spacing:.05em}.logo-text span{color:var(--gold)}
+.logo-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:6px;border:1px solid var(--border);background:var(--bg2);color:var(--muted);cursor:pointer;font-size:12px;font-weight:500}
+.tab:hover{border-color:var(--gold2);color:var(--gold)}
+.tab.active{background:var(--gold);border-color:var(--gold);color:#1a1000;font-weight:700}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem}
+.card.gb{border-color:var(--bgold)}
+.sec-title{font-size:10px;font-weight:700;color:var(--gold2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tbl-wrap{overflow-x:auto}
+#input-table{width:100%;border-collapse:collapse;font-size:12px}
+#input-table th{padding:7px 6px;border-bottom:1px solid var(--bgold);color:var(--gold2);font-weight:600;font-size:11px;white-space:normal;text-align:center;min-width:110px;word-break:break-word;line-height:1.4}
+#input-table th:first-child{min-width:95px;text-align:left}
+#input-table td{padding:3px 3px;border-bottom:1px solid var(--border)}
+input.cell{width:100%;border:1px solid transparent;border-radius:4px;padding:5px 6px;font-size:12px;background:transparent;color:var(--text);text-align:right;font-family:var(--font-sans)}
+input.cell:focus{outline:none;border-color:var(--gold2);background:var(--bg3)}
+input.cell.dcell{text-align:left}
+textarea.hcell{width:100%;min-width:110px;border:1px solid var(--border);border-radius:4px;padding:5px 6px;font-size:11px;font-weight:600;background:var(--bg3);color:var(--gold);font-family:var(--font-sans);resize:none;height:52px;text-align:center;line-height:1.4}
+textarea.hcell:focus{outline:none;border-color:var(--gold)}
+.btn{padding:7px 14px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font-size:12px;font-weight:600}
+.btn:hover{border-color:var(--gold2);color:var(--gold)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#1a1000}
+.btn.primary:hover{background:var(--gold2)}
+.btn.sm{padding:3px 9px;font-size:11px}
+.btn.danger{border-color:#4a2020;color:#e05050}
+.btn.danger:hover{background:var(--dn-bg)}
+.msg{padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:8px}
+.msg.ok{background:var(--up-bg);color:var(--up);border:1px solid #1a4a2a}
+.msg.err{background:var(--dn-bg);color:var(--dn);border:1px solid #4a1a1a}
+.view-table{width:100%;border-collapse:collapse;font-size:12px;min-width:900px}
+.view-table th{text-align:right;padding:7px 8px;border-bottom:1px solid var(--bgold);color:var(--gold2);font-weight:600;white-space:normal;font-size:10px;word-break:break-word;line-height:1.4}
+.view-table th:first-child{text-align:left;min-width:80px}
+.view-table th:last-child{text-align:center;min-width:50px}
+.view-table td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap}
+.view-table td:first-child{text-align:left;font-weight:600;color:var(--gold)}
+.view-table td:last-child{text-align:center}
+.view-table tr:hover td{background:var(--bg3)}
+.badge{display:inline-block;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600;margin-left:3px}
+.badge.up{background:var(--up-bg);color:var(--up)}.badge.dn{background:var(--dn-bg);color:var(--dn)}
+.empty{text-align:center;padding:2rem;color:var(--muted);font-size:13px}
+.metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1rem}
+.mc{background:var(--bg2);border:1px solid var(--bgold);border-radius:8px;padding:10px 12px}
+.mc-label{font-size:10px;color:var(--muted);margin-bottom:4px;line-height:1.4}
+.mc-val{font-size:20px;font-weight:700;color:var(--gold)}
+.mc-delta{font-size:11px;margin-top:3px}
+.col-btns{display:flex;flex-wrap:wrap;gap:6px}
+.month-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.month-filter label{font-size:11px;color:var(--muted)}
+select.msel{background:var(--bg3);border:1px solid var(--bgold);border-radius:6px;color:var(--gold);font-size:12px;padding:5px 10px;cursor:pointer}
+select.msel:focus{outline:none;border-color:var(--gold)}
+.month-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.ms-card{background:var(--bg3);border:1px solid var(--bgold);border-radius:8px;padding:8px 10px}
+.ms-label{font-size:10px;color:var(--muted);margin-bottom:2px}
+.ms-val{font-size:15px;font-weight:700;color:var(--gold)}
+.del-btn{background:transparent;border:none;color:#4a2020;cursor:pointer;font-size:14px;padding:2px 6px;border-radius:4px}
+.del-btn:hover{background:var(--dn-bg);color:var(--dn)}
+</style>
+
+<div class="wrap">
+<div id="msg"></div>
+<div class="logo-bar">
+  <div><div class="logo-text"><span>NEW</span>88</div><div class="logo-sub">Bảng theo dõi số liệu hàng ngày</div></div>
+</div>
+<div class="tabs">
+  <button class="tab active" onclick="showTab('input',this)">Nhập liệu</button>
+  <button class="tab" onclick="showTab('view',this)">Xem dữ liệu</button>
+  <button class="tab" onclick="showTab('chart',this)">Biểu đồ</button>
+</div>
+
+<div id="tab-input">
+  <div class="card gb">
+    <div class="sec-title">Tên cột — nhấn vào để sửa</div>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr id="header-row"></tr></table></div>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px">Số cột: <strong style="color:var(--gold)" id="col-count">8</strong> &nbsp;<button class="btn sm" onclick="addCol()">+ Thêm cột</button> <button class="btn sm" onclick="removeCol()">− Bớt cột</button></p>
+  </div>
+  <div class="card">
+    <div class="sec-title">Nhập dữ liệu theo ngày</div>
+    <div class="tbl-wrap"><table id="input-table"><thead><tr id="data-header-row"></tr></thead><tbody id="data-body"></tbody></table></div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn primary" onclick="saveAll()">Lưu tất cả ↗</button>
+      <button class="btn" onclick="addRow()">+ Thêm hàng</button>
+      <button class="btn danger" onclick="clearInput()">Xóa ô nhập</button>
+    </div>
+  </div>
+</div>
+
+<div id="tab-view" style="display:none">
+  <div class="card gb">
+    <div class="month-filter">
+      <label>Lọc theo tháng:</label>
+      <select class="msel" id="month-select" onchange="renderView()"><option value="all">Tất cả</option></select>
+      <span id="month-range" style="font-size:11px;color:var(--muted)"></span>
+    </div>
+    <div class="month-summary" id="month-summary"></div>
+  </div>
+  <div class="card">
+    <div class="sec-title">Dữ liệu đã lưu</div>
+    <div class="tbl-wrap" id="view-container"><div class="empty">Chưa có dữ liệu.</div></div>
+    <div style="margin-top:10px"><button class="btn danger" onclick="clearAll()">Xóa tất cả dữ liệu</button></div>
+  </div>
+</div>
+
+<div id="tab-chart" style="display:none">
+  <div class="card gb"><div class="sec-title">Chọn chỉ số</div><div class="col-btns" id="col-btns"></div></div>
+  <div class="metric-row" id="metric-cards"></div>
+  <div class="card"><div style="position:relative;width:100%;height:280px"><canvas id="mainChart" role="img" aria-label="Biểu đồ"></canvas></div></div>
+  <div class="card"><div class="sec-title">Tăng / giảm hàng ngày (%)</div><div style="position:relative;width:100%;height:200px"><canvas id="deltaChart" role="img" aria-label="Tăng giảm"></canvas></div></div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const SK='dmv9-data',HK='dmv9-headers',NK='dmv9-numcols',DRAFT='dmv9-draft';
+const DEFAULT_HEADERS=['Thành viên mới đăng ký','Thành viên mới gửi tiền','Thành viên mới rút tiền','Thành viên mới đăng ký khuyến mãi','Thành viên mới nạp tiền từ 2 lần trở lên','Thành viên mới nạp tiền từ 1 triệu trở lên','Tài khoản lạm dụng nặng','Tài khoản lạm dụng nhẹ'];
+const PREFILL=[
+  {date:'2026-06-01',values:[8193,6562,6635,6192,534,241,829,0]},
+  {date:'2026-06-02',values:[8602,6706,5944,5952,559,443,589,0]},
+  {date:'2026-06-03',values:[8350,6652,6105,6322,949,809,1011,0]},
+  {date:'2026-06-04',values:[8147,6652,6676,6231,452,250,895,0]},
+  {date:'2026-06-05',values:[8058,6155,5653,5726,928,801,2394,0]},
+  {date:'2026-06-06',values:[8014,5641,4852,4860,423,419,751,0]},
+  {date:'2026-06-07',values:[8808,5283,3375,4946,180,258,2164,0]},
+  {date:'2026-06-08',values:[8025,5283,3562,5371,220,217,740,0]},
+  {date:'2026-06-09',values:[9390,6423,3900,5536,234,266,928,0]},
+  {date:'2026-06-10',values:[8215,6199,3262,5449,488,800,716,0]},
+  {date:'2026-06-11',values:[9242,6417,4065,5631,607,569,1532,0]},
+  {date:'2026-06-12',values:[7953,6417,3927,5342,539,277,806,0]},
+  {date:'2026-06-13',values:[8071,6382,4144,5306,695,362,813,0]},
+  {date:'2026-06-14',values:[7639,5830,3990,5417,696,617,740,0]},
+  {date:'2026-06-15',values:[8388,6373,4561,6091,848,756,1140,0]},
+  {date:'2026-06-16',values:[8218,6197,4251,5531,514,285,1044,0]},
+  {date:'2026-06-17',values:[7996,6438,4071,5451,503,258,904,0]},
+  {date:'2026-06-18',values:[9321,6989,4439,6248,436,371,649,0]},
+  {date:'2026-06-19',values:[8673,6589,4314,5975,593,469,712,0]},
+  {date:'2026-06-20',values:[7787,5906,3836,5393,522,255,588,0]},
+  {date:'2026-06-21',values:[8028,5908,4055,5330,763,665,1653,0]},
+  {date:'2026-06-22',values:[8199,6300,4273,5745,607,544,481,0]},
+  {date:'2026-06-23',values:[8371,6447,4291,5790,403,350,775,0]},
+  {date:'2026-06-24',values:[7630,5999,4035,5425,467,241,1022,0]},
+  {date:'2026-06-25',values:[7502,6116,3895,5254,442,205,668,0]},
+  {date:'2026-06-26',values:[7354,5498,3664,4942,507,259,761,0]},
+  {date:'2026-06-27',values:[6382,4530,2747,4086,324,297,543,0]},
+  {date:'2026-06-28',values:[5662,4394,2584,3768,412,212,608,0]},
+];
+
+let numCols=8,selCol=0,mainCI=null,deltaCI=null;
+
+function ld(){try{return JSON.parse(localStorage.getItem(SK)||'[]')}catch{return[]}}
+function sd(d){localStorage.setItem(SK,JSON.stringify(d))}
+function lh(){try{const r=localStorage.getItem(HK);return r?JSON.parse(r):null}catch{return null}}
+function sh(h){localStorage.setItem(HK,JSON.stringify(h))}
+function ln(){return parseInt(localStorage.getItem(NK)||'8')}
+function sn(n){localStorage.setItem(NK,String(n))}
+function initHeaders(){if(!lh()){sh([...DEFAULT_HEADERS]);sn(8);}}
+function getHeaders(){const s=lh();return Array.from({length:numCols},(_,i)=>s&&s[i]?s[i]:DEFAULT_HEADERS[i]||`Cột ${i+1}`);}
+function fmtDate(iso){const[y,m,d]=iso.split('-');return`${d}/${m}/${y}`;}
+function parseDate(s){
+  s=s.trim();
+  let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  return null;
+}
+
+function saveDraft(){
+  const rows=[];
+  document.querySelectorAll('#data-body tr').forEach(tr=>{
+    const inputs=tr.querySelectorAll('input');
+    rows.push(Array.from(inputs).map(i=>i.value));
+  });
+  try{sessionStorage.setItem(DRAFT,JSON.stringify(rows));}catch{}
+}
+function loadDraft(){try{return JSON.parse(sessionStorage.getItem(DRAFT)||'null');}catch{return null;}}
+function clearDraft(){try{sessionStorage.removeItem(DRAFT);}catch{}}
+
+function showMsg(t,type){
+  const el=document.getElementById('msg');
+  el.innerHTML=`<div class="msg ${type}">${t}</div>`;
+  setTimeout(()=>el.innerHTML='',4000);
+}
+
+function renderHeaderRow(){
+  const headers=getHeaders();
+  document.getElementById('col-count').textContent=numCols;
+  const hr=document.getElementById('header-row');
+  hr.innerHTML='';
+  headers.forEach((h,i)=>{
+    const td=document.createElement('td');
+    td.style='padding:3px;min-width:130px;vertical-align:top';
+    td.innerHTML=`<textarea class="hcell" onchange="updateHeader(${i},this.value)">${h}</textarea>`;
+    hr.appendChild(td);
+  });
+  const dhr=document.getElementById('data-header-row');
+  dhr.innerHTML='<th style="text-align:left;min-width:95px">Ngày</th>';
+  headers.forEach(h=>dhr.innerHTML+=`<th>${h}</th>`);
+  dhr.innerHTML+='<th></th>';
+}
+function updateHeader(i,val){const h=getHeaders();h[i]=val.trim();sh(h);renderHeaderRow();}
+function addCol(){numCols++;sn(numCols);renderHeaderRow();rebuildCols();}
+function removeCol(){if(numCols<=1)return;numCols--;sn(numCols);renderHeaderRow();rebuildCols();}
+function rebuildCols(){
+  document.querySelectorAll('#data-body tr').forEach(tr=>{
+    const tds=tr.querySelectorAll('td'),cur=tds.length-2;
+    if(cur<numCols){for(let i=cur;i<numCols;i++){const td=document.createElement('td');td.innerHTML=`<input class="cell" type="text" inputmode="numeric" oninput="saveDraft()"/>`;tr.insertBefore(td,tr.lastElementChild);}}
+    else{for(let i=cur;i>numCols;i--){const a=tr.querySelectorAll('td');a[a.length-2].remove();}}
+  });
+}
+
+function addRow(dateVal,vals){
+  const tbody=document.getElementById('data-body');
+  const tr=document.createElement('tr');
+  let html=`<td><input class="cell dcell" type="text" placeholder="DD/MM/YYYY" style="width:92px" value="${dateVal||''}" oninput="saveDraft()"/></td>`;
+  for(let i=0;i<numCols;i++) html+=`<td><input class="cell" type="text" inputmode="numeric" value="${vals&&vals[i]!=null?vals[i]:''}" oninput="saveDraft()"/></td>`;
+  html+=`<td><button class="btn sm danger" onclick="this.closest('tr').remove();saveDraft()" style="padding:3px 8px">✕</button></td>`;
+  tr.innerHTML=html;
+  tbody.appendChild(tr);
+  if(!dateVal)tr.querySelector('input').focus();
+  saveDraft();
+}
+function clearInput(){document.getElementById('data-body').innerHTML='';addRow();clearDraft();}
+
+function saveAll(){
+  const rows=document.querySelectorAll('#data-body tr');
+  if(!rows.length){showMsg('Chưa có hàng nào.','err');return;}
+  const existing=ld();
+  let added=0,updated=0,skipped=0;
+  rows.forEach(tr=>{
+    const inputs=tr.querySelectorAll('input');
+    const dateStr=inputs[0].value.trim();
+    if(!dateStr){skipped++;return;}
+    const iso=parseDate(dateStr);
+    if(!iso){skipped++;return;}
+    const values=[];
+    for(let i=1;i<inputs.length;i++){
+      const v=inputs[i].value.trim().replace(/[,. ]/g,'');
+      values.push(v===''?null:(isNaN(Number(v))?null:Number(v)));
+    }
+    const idx=existing.findIndex(r=>r.date===iso);
+    if(idx>=0){existing[idx]={date:iso,values};updated++;}
+    else{existing.push({date:iso,values});added++;}
+  });
+  existing.sort((a,b)=>a.date.localeCompare(b.date));
+  sd(existing);
+  clearDraft();
+  document.getElementById('data-body').innerHTML='';
+  addRow();
+  let msg='';
+  if(added)msg+=`Đã thêm ${added} ngày. `;
+  if(updated)msg+=`Cập nhật ${updated} ngày. `;
+  if(skipped)msg+=`Bỏ qua ${skipped} hàng lỗi.`;
+  showMsg(msg||'Đã lưu.','ok');
+  setTimeout(()=>document.querySelectorAll('.tab')[1].click(),600);
+}
+
+// xóa 1 ngày cụ thể
+function deleteRow(iso){
+  if(!confirm(`Xóa ngày ${fmtDate(iso)}?`))return;
+  const data=ld().filter(r=>r.date!==iso);
+  sd(data);
+  renderView();
+  showMsg(`Đã xóa ngày ${fmtDate(iso)}.`,'ok');
+}
+
+function buildMonthOptions(){
+  const data=ld();
+  const sel=document.getElementById('month-select');
+  const prev=sel.value;
+  sel.innerHTML='<option value="all">Tất cả</option>';
+  const months=new Set();
+  data.forEach(r=>{const[y,m]=r.date.split('-');months.add(`${y}-${m}`);});
+  [...months].sort().reverse().forEach(ym=>{
+    const[y,m]=ym.split('-');
+    const opt=document.createElement('option');
+    opt.value=ym;opt.textContent=`Tháng ${parseInt(m)}/${y}`;
+    sel.appendChild(opt);
+  });
+  if(prev&&[...sel.options].some(o=>o.value===prev))sel.value=prev;
+}
+
+function getFilteredData(){
+  const data=ld(),val=document.getElementById('month-select').value;
+  return val==='all'?data:data.filter(r=>r.date.startsWith(val));
+}
+
+function renderMonthSummary(data){
+  if(!data.length){document.getElementById('month-summary').innerHTML='';document.getElementById('month-range').textContent='';return;}
+  const nc=Math.max(...data.map(r=>r.values.length));
+  const headers=Array.from({length:nc},(_,i)=>getHeaders()[i]||`Cột ${i+1}`);
+  const totals=Array(nc).fill(0);
+  data.forEach(r=>{for(let c=0;c<nc;c++)totals[c]+=(r.values[c]||0);});
+  const sorted=[...data].sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById('month-range').textContent=`${fmtDate(sorted[0].date)} — ${fmtDate(sorted[sorted.length-1].date)} (${data.length} ngày)`;
+  let html='';
+  for(let c=0;c<nc;c++){
+    html+=`<div class="ms-card"><div class="ms-label">${headers[c]}</div><div class="ms-val">${totals[c].toLocaleString('vi-VN')}</div></div>`;
+  }
+  document.getElementById('month-summary').innerHTML=html;
+}
+
+function renderView(){
+  buildMonthOptions();
+  const filtered=getFilteredData();
+  renderMonthSummary(filtered);
+  const container=document.getElementById('view-container');
+  if(!filtered.length){container.innerHTML='<div class="empty">Chưa có dữ liệu.</div>';return;}
+  const allData=ld();
+  const nc=Math.max(...filtered.map(r=>r.values.length));
+  const headers=Array.from({length:nc},(_,i)=>getHeaders()[i]||`Cột ${i+1}`);
+  let html='<div class="tbl-wrap"><table class="view-table"><thead><tr><th>Ngày</th>';
+  headers.forEach(h=>html+=`<th>${h}</th>`);
+  html+='<th>Xóa</th></tr></thead><tbody>';
+  [...filtered].sort((a,b)=>b.date.localeCompare(a.date)).forEach(row=>{
+    const prevIdx=allData.findIndex(r=>r.date===row.date)-1;
+    const prev=prevIdx>=0?allData[prevIdx]:null;
+    html+=`<tr><td>${fmtDate(row.date)}</td>`;
+    for(let c=0;c<nc;c++){
+      const val=row.values[c]??null,pv=prev?(prev.values[c]??null):null;
+      let badge='';
+      if(val!==null&&pv!==null&&pv!==0){
+        const pct=((val-pv)/Math.abs(pv))*100;
+        badge=`<span class="badge ${pct>0?'up':'dn'}">${pct>0?'+':''}${pct.toFixed(1)}%</span>`;
+      }
+      html+=`<td>${val!==null?val.toLocaleString('vi-VN'):'—'}${badge}</td>`;
+    }
+    html+=`<td><button class="del-btn" onclick="deleteRow('${row.date}')" title="Xóa ngày này">🗑</button></td>`;
+    html+='</tr>';
+  });
+  html+='</tbody></table></div>';
+  container.innerHTML=html;
+}
+function clearAll(){if(!confirm('Xóa toàn bộ?'))return;localStorage.removeItem(SK);renderView();showMsg('Đã xóa.','ok');}
+
+function renderColBtns(){
+  const data=ld();if(!data.length)return;
+  const nc=Math.max(...data.map(r=>r.values.length));
+  const headers=Array.from({length:nc},(_,i)=>getHeaders()[i]||`Cột ${i+1}`);
+  document.getElementById('col-btns').innerHTML=headers.map((h,i)=>{
+    const active=i===selCol?'style="background:var(--gold);border-color:var(--gold);color:#1a1000;font-weight:700;"':'';
+    return`<button class="tab" ${active} onclick="selCol=${i};renderChart()">${h.length>20?h.slice(0,19)+'…':h}</button>`;
+  }).join('');
+}
+function renderMetricCards(){
+  const data=ld();if(!data.length)return;
+  const sorted=[...data].sort((a,b)=>a.date.localeCompare(b.date));
+  const last=sorted[sorted.length-1],prev=sorted.length>1?sorted[sorted.length-2]:null;
+  const nc=Math.max(...data.map(r=>r.values.length));
+  const headers=Array.from({length:nc},(_,i)=>getHeaders()[i]||`Cột ${i+1}`);
+  let html='';
+  for(let c=0;c<Math.min(4,nc);c++){
+    const val=last.values[c]??null,pv=prev?(prev.values[c]??null):null;
+    let dhtml='';
+    if(val!==null&&pv!==null&&pv!==0){
+      const pct=((val-pv)/Math.abs(pv))*100;
+      dhtml=`<div class="mc-delta" style="color:${pct>0?'var(--up)':'var(--dn)'}">${pct>0?'▲':'▼'} ${Math.abs(pct).toFixed(1)}%</div>`;
+    }
+    html+=`<div class="mc"><div class="mc-label">${headers[c]}</div><div class="mc-val">${val!==null?val.toLocaleString('vi-VN'):'—'}</div>${dhtml}</div>`;
+  }
+  document.getElementById('metric-cards').innerHTML=html;
+}
+function renderMainChart(){
+  const data=ld();if(!data.length)return;
+  const sorted=[...data].sort((a,b)=>a.date.localeCompare(b.date));
+  const nc=Math.max(...data.map(r=>r.values.length));
+  const headers=Array.from({length:nc},(_,i)=>getHeaders()[i]||`Cột ${i+1}`);
+  const labels=sorted.map(r=>fmtDate(r.date).slice(0,5));
+  const vals=sorted.map(r=>r.values[selCol]??null);
+  if(mainCI)mainCI.destroy();
+  mainCI=new Chart(document.getElementById('mainChart').getContext('2d'),{
+    type:'line',
+    data:{labels,datasets:[{label:headers[selCol],data:vals,borderColor:'#f0c040',backgroundColor:'rgba(240,192,64,0.08)',borderWidth:2,pointRadius:4,pointBackgroundColor:'#f0c040',pointBorderColor:'#1a1000',pointBorderWidth:2,fill:true,tension:0.3,spanGaps:true}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#1e2736',titleColor:'#f0c040',bodyColor:'#f5e6b0',borderColor:'#5a4a1a',borderWidth:1,callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y!==null?c.parsed.y.toLocaleString('vi-VN'):'—'}`}}},scales:{x:{grid:{color:'rgba(46,58,74,0.8)'},ticks:{color:'#8a7a50',font:{size:10},maxRotation:45,autoSkip:true,maxTicksLimit:14}},y:{grid:{color:'rgba(46,58,74,0.8)'},ticks:{color:'#8a7a50',font:{size:10},callback:v=>v>=1000?(v/1000).toFixed(0)+'k':v}}}}
+  });
+}
+function renderDeltaChart(){
+  const data=ld();if(data.length<2)return;
+  const sorted=[...data].sort((a,b)=>a.date.localeCompare(b.date));
+  const labels=[],deltas=[],colors=[];
+  for(let i=1;i<sorted.length;i++){
+    const c=sorted[i].values[selCol]??null,p=sorted[i-1].values[selCol]??null;
+    labels.push(fmtDate(sorted[i].date).slice(0,5));
+    if(c!==null&&p!==null&&p!==0){const pct=((c-p)/Math.abs(p))*100;deltas.push(Math.round(pct*10)/10);colors.push(pct>=0?'#4caf82':'#e05050');}
+    else{deltas.push(null);colors.push('#2e3a4a');}
+  }
+  if(deltaCI)deltaCI.destroy();
+  deltaCI=new Chart(document.getElementById('deltaChart').getContext('2d'),{
+    type:'bar',
+    data:{labels,datasets:[{label:'%',data:deltas,backgroundColor:colors,borderRadius:3,barThickness:16}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#1e2736',titleColor:'#f0c040',bodyColor:'#f5e6b0',borderColor:'#5a4a1a',borderWidth:1,callbacks:{label:c=>c.parsed.y!==null?`${c.parsed.y>0?'+':''}${c.parsed.y}%`:'—'}}},scales:{x:{grid:{color:'rgba(46,58,74,0.8)'},ticks:{color:'#8a7a50',font:{size:10},maxRotation:45,autoSkip:true,maxTicksLimit:14}},y:{grid:{color:'rgba(46,58,74,0.8)'},ticks:{color:'#8a7a50',font:{size:10},callback:v=>`${v}%`}}}}
+  });
+}
+function renderChart(){renderColBtns();renderMetricCards();renderMainChart();renderDeltaChart();}
+
+function showTab(tab,btn){
+  ['input','view','chart'].forEach(t=>document.getElementById('tab-'+t).style.display='none');
+  document.getElementById('tab-'+tab).style.display='';
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(tab==='view')renderView();
+  if(tab==='chart')renderChart();
+}
+
+// --- INIT ---
+initHeaders();
+numCols=ln();
+renderHeaderRow();
+
+// Lưu dữ liệu tháng 6 vào localStorage ngay lần đầu nếu chưa có
+const existing=ld();
+if(!existing.length){
+  PREFILL.sort((a,b)=>a.date.localeCompare(b.date));
+  sd(PREFILL);
+  showMsg('Đã tải sẵn dữ liệu tháng 6/2026.','ok');
+}
+
+// Khôi phục draft ô nhập nếu có
+const draft=loadDraft();
+if(draft&&draft.length){
+  draft.forEach(row=>addRow(row[0]||'',row.slice(1)));
+} else {
+  addRow();
+}
+</script>
